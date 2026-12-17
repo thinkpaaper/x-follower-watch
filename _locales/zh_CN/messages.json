@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "关注观测助手 for X（本地版）"
+  },
+  "extDesc": {
+    "message": "本地检测你的 X 账号新增粉丝、取关与未回关，提供右上角悬浮窗。仅本地存储不上传云端，与 X Corp 无关。"
+  },
+  "actionTitle": {
+    "message": "关注观测助手 for X"
+  }
+}

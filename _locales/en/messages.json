@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Follower Watch for X (Local)"
+  },
+  "extDesc": {
+    "message": "Track new followers, unfollowers & non-mutuals on X with a floating panel. 100% local, zero uploads. Not affiliated with X."
+  },
+  "actionTitle": {
+    "message": "Follower Watch for X"
+  }
+}

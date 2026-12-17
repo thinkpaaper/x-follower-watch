@@ -1,0 +1,21 @@
+# Build outputs & packaged archives (publish via GitHub Releases instead)
+dist/
+*.zip
+*.crx
+*.pem
+CWS_SUBMISSION_GUIDE.md
+
+# Secrets & environment files
+.env
+.env.*
+*.key
+*.secret
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
+node_modules/

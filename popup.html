@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>X Follower Watch</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <div class="head-left">
+      <span class="logo">X</span>
+      <div>
+        <div class="title-row">
+          <span class="title" id="appTitle">X 关注观测</span>
+          <span id="authChip" class="chip">检测中</span>
+        </div>
+        <div class="sub" id="meta">数据仅存本机 · 不上传云端</div>
+      </div>
+    </div>
+    <div class="head-right">
+      <button id="langBtn" class="lang-btn" title="切换界面语言 / Switch Language">EN</button>
+      <label class="switch-wrap" id="floatingSwitchWrap" title="在 x.com 页面右上方显示悬浮面板">
+        <input type="checkbox" id="floatingToggle" checked />
+        <span id="floatingSwitchLbl">悬浮窗</span>
+      </label>
+      <button id="openXBtn" class="icon-btn" title="打开/切换到 x.com">↗</button>
+    </div>
+  </header>
+
+  <!-- 未授权 / 登录授权引导区 -->
+  <section id="authSection" class="auth-section hidden"></section>
+
+  <!-- 已授权主视图 -->
+  <section id="mainSection" class="hidden">
+    <div class="account-bar">
+      <div class="account-left">
+        <div id="accAvatarWrap"></div>
+        <div class="account-text">
+          <div id="accName" class="account-name">-</div>
+          <div id="accHandle" class="account-handle">-</div>
+        </div>
+      </div>
+      <div class="account-links">
+        <button id="switchAccBtn" class="link-muted">切换</button>
+        <button id="revokeBtn" class="link-danger">退出授权</button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <button id="scanBtn" class="btn btn-primary">立即扫描</button>
+        <button id="calibrateBtn" class="btn btn-soft">页面扫描</button>
+        <button id="recheckBtn" class="btn btn-soft">刷新检测</button>
+      </div>
+      <div id="status" class="status"></div>
+    </div>
+
+    <div id="statsBar" class="stats hidden">
+      <div class="stat">
+        <div id="statFollowers" class="stat-val">0</div>
+        <div id="statFollowersLbl" class="stat-lbl">粉丝总数</div>
+      </div>
+      <div class="stat">
+        <div id="statFollowing" class="stat-val">0</div>
+        <div id="statFollowingLbl" class="stat-lbl">关注总数</div>
+      </div>
+      <div class="stat">
+        <div id="statNotBack" class="stat-val">0</div>
+        <div id="statNotBackLbl" class="stat-lbl">未回关</div>
+      </div>
+    </div>
+
+    <nav id="tabs">
+      <button data-tab="new_follower" class="active"><span id="lbl-new_follower">新增粉丝</span><em id="cnt-new_follower">0</em></button>
+      <button data-tab="unfollower"><span id="lbl-unfollower">取消关注</span><em id="cnt-unfollower">0</em></button>
+      <button data-tab="new_following"><span id="lbl-new_following">新增关注</span><em id="cnt-new_following">0</em></button>
+      <button data-tab="unfollowing"><span id="lbl-unfollowing">我的取关</span><em id="cnt-unfollowing">0</em></button>
+      <button data-tab="not_following_back"><span id="lbl-not_following_back">未回关</span><em id="cnt-not_following_back">0</em></button>
+    </nav>
+
+    <div id="subBar" class="subbar hidden">
+      <div id="tabHint" class="tab-hint"></div>
+      <input id="searchInput" class="search" type="search" placeholder="筛选昵称/@…" />
+    </div>
+
+    <main id="list"></main>
+
+    <footer>
+      <div class="footer-left">
+        <span id="autoLabel">定时:</span>
+        <select id="autoScanSelect">
+          <option id="optAuto0" value="0">手动</option>
+          <option id="optAuto360" value="360">每 6 小时</option>
+          <option id="optAuto720" value="720">每 12 小时</option>
+          <option id="optAuto1440" value="1440">每天</option>
+        </select>
+      </div>
+      <div class="footer-right">
+        <button id="exportBtn" class="link-muted hidden">导出 CSV</button>
+        <button id="clearBtn" class="link-danger">清除数据</button>
+      </div>
+    </footer>
+  </section>
+
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
